@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wander — Discover the world's most breathtaking destinations, one journey at a time." />
+  <title>Wander — Discover the World</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+
+      <!-- Logo -->
+      <a href="#" class="nav__logo">Wan<span>der</span></a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav__links">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+
+      <!-- ✅ POPOVER API — Hamburger button (mobile only) -->
+      <button
+        class="nav__hamburger"
+        popovertarget="mobile-menu"
+        aria-label="Open navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- ✅ POPOVER MENU — The mobile drawer -->
+      <div id="mobile-menu" popover class="mobile-menu">
+        <button
+          class="mobile-menu__close"
+          popovertarget="mobile-menu"
+          popovertargetaction="hide"
+          aria-label="Close navigation menu"
+        >
+          ✕
+        </button>
+        <ul class="mobile-menu__links">
+          <li><a href="#destinations" popovertarget="mobile-menu" popovertargetaction="hide">Destinations</a></li>
+          <li><a href="#experience" popovertarget="mobile-menu" popovertargetaction="hide">Experience</a></li>
+          <li><a href="#newsletter" popovertarget="mobile-menu" popovertargetaction="hide">Newsletter</a></li>
+        </ul>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Your next adventure awaits</p>
+        <h1 class="hero__title">The World Is Too Beautiful To Stay In One Place</h1>
+        <p class="hero__subtitle">
+          Handpicked destinations, honest guides, and travel stories
+          that inspire your next great journey.
+        </p>
+        <a href="#destinations" class="btn btn--primary">Explore Destinations</a>
+      </div>
+      <div class="hero__image">
+        <img
+          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=900&q=80"
+          alt="Aerial view of a stunning lake surrounded by mountains and forest"
+          width="900"
+          height="600"
+        />
+      </div>
+    </section>
+
+    <!-- DESTINATIONS SECTION -->
+    <section class="destinations" id="destinations">
+      <div class="destinations__header">
+        <p class="section__eyebrow">Where to next?</p>
+        <h2>Top Destinations</h2>
+        <p class="section__subtitle">From hidden gems to iconic landmarks — find your perfect escape.</p>
+      </div>
+
+      <div class="destinations__grid">
+
+        <article class="destination-card">
+          <div class="destination-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80"
+              alt="Santorini white buildings with blue domes overlooking the sea"
+              width="500"
+              height="340"
+            />
+            <span class="destination-card__tag">Europe</span>
+          </div>
+          <div class="destination-card__body">
+            <h3 class="destination-card__title">Santorini, Greece</h3>
+            <p class="destination-card__text">
+              Iconic sunsets, whitewashed villages, and crystal-clear
+              Aegean waters make this island unforgettable.
+            </p>
+            <a href="#" class="destination-card__link">Read Guide →</a>
+          </div>
+        </article>
+
+        <article class="destination-card">
+          <div class="destination-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=80"
+              alt="Bali rice terraces with lush green landscape and palm trees"
+              width="500"
+              height="340"
+            />
+            <span class="destination-card__tag">Asia</span>
+          </div>
+          <div class="destination-card__body">
+            <h3 class="destination-card__title">Bali, Indonesia</h3>
+            <p class="destination-card__text">
+              Ancient temples, emerald rice terraces, and a spiritual
+              culture that slows the world down beautifully.
+            </p>
+            <a href="#" class="destination-card__link">Read Guide →</a>
+          </div>
+        </article>
+
+        <article class="destination-card">
+          <div class="destination-card__image">
+            <img
+              src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80"
+              alt="Patagonia mountain landscape with dramatic peaks and glacial lake"
+              width="500"
+              height="340"
+            />
+            <span class="destination-card__tag">South America</span>
+          </div>
+          <div class="destination-card__body">
+            <h3 class="destination-card__title">Patagonia, Chile</h3>
+            <p class="destination-card__text">
+              Raw wilderness, dramatic granite towers, and glaciers
+              at the end of the earth — for the bold explorer.
+            </p>
+            <a href="#" class="destination-card__link">Read Guide →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience" id="experience">
+      <div class="experience__image">
+        <img
+          src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=700&q=80"
+          alt="Traveller looking at a map in a cozy mountain cafe"
+          width="700"
+          height="500"
+        />
+      </div>
+      <div class="experience__content">
+        <p class="section__eyebrow">Why Wander?</p>
+        <h2>Travel That Feels Like You</h2>
+        <p>
+          We don't believe in one-size-fits-all itineraries. Every guide
+          on Wander is crafted by real travellers who've lived the journey
+          — not copy-pasted from a brochure.
+        </p>
+        <p>
+          Whether you're a solo backpacker, a couple on a honeymoon, or a
+          family seeking adventure, Wander finds the experience that fits
+          your story.
+        </p>
+        <a href="#newsletter" class="btn btn--primary">Join the Community</a>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter" id="newsletter">
+      <div class="newsletter__content">
+        <p class="section__eyebrow">Stay inspired</p>
+        <h2>Get Travel Stories in Your Inbox</h2>
+        <p>
+          Weekly destination guides, packing tips, and hidden gems
+          — delivered every Sunday morning.
+        </p>
+        <address class="newsletter__contact">
+          <p>📧 <a href="mailto:hello@wander.com">hello@wander.com</a></p>
+          <p>📍 Available Worldwide</p>
+        </address>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p class="footer__brand">Wan<span>der</span></p>
+    <p class="footer__copy">&copy; 2026 Wander. All rights reserved.</p>
+    <nav aria-label="Footer navigation">
+      <a href="#destinations">Destinations</a>
+      <a href="#experience">Experience</a>
+      <a href="#newsletter">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

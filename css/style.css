@@ -1,0 +1,712 @@
+/* ============================================
+   WANDER — RESPONSIVE STYLESHEET
+   Author: [Your Name]
+   Project: DecodeLabs Internship — Project 2
+   Strategy: MOBILE-FIRST
+   ============================================ */
+
+
+/* ============================================
+   1. CSS VARIABLES
+   ============================================ */
+   :root {
+    /* Colors */
+    --color-bg:           #F8F5F0;
+    --color-bg-section:   #EFE9DF;
+    --color-bg-card:      #FFFFFF;
+    --color-forest:       #2C4A3E;
+    --color-sage:         #6B8F71;
+    --color-sand:         #C9A96E;
+    --color-sand-hover:   #B8945A;
+    --color-text:         #1C2B26;
+    --color-text-muted:   #6B7B74;
+    --color-border:       #E0D8CC;
+    --color-tag-bg:       rgba(44, 74, 62, 0.08);
+  
+    /* ✅ FLUID TYPOGRAPHY — clamp(min, ideal, max) */
+    /* No media queries needed for font sizes! */
+    --text-hero:    clamp(2rem, 5vw, 4rem);
+    --text-h2:      clamp(1.5rem, 3vw, 2.5rem);
+    --text-h3:      clamp(1.1rem, 2vw, 1.4rem);
+    --text-body:    clamp(0.9rem, 1.5vw, 1.05rem);
+    --text-sm:      clamp(0.8rem, 1.2vw, 0.9rem);
+    --text-eyebrow: 0.75rem;
+  
+    /* Spacing — fluid */
+    --space-xs:   0.5rem;
+    --space-sm:   1rem;
+    --space-md:   2rem;
+    --space-lg:   clamp(3rem, 6vw, 6rem);
+    --space-xl:   clamp(4rem, 8vw, 8rem);
+  
+    /* Effects */
+    --radius-sm:    8px;
+    --radius-md:    16px;
+    --radius-lg:    24px;
+    --shadow-card:  0 4px 20px rgba(44, 74, 62, 0.10);
+    --shadow-hover: 0 12px 40px rgba(44, 74, 62, 0.18);
+    --transition:   all 0.3s ease;
+  
+    /* Touch target minimum — DecodeLabs requirement */
+    --touch-target: 44px;
+  }
+  
+  
+  /* ============================================
+     2. CSS RESET
+     ============================================ */
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-body);
+    line-height: 1.7;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  ul { list-style: none; }
+  a  { text-decoration: none; color: inherit; }
+  
+  
+  /* ============================================
+     3. REUSABLE COMPONENTS
+     ============================================ */
+  
+  /* Button */
+  .btn {
+    display: inline-block;
+    /* ✅ min-height meets touch target requirement */
+    min-height: var(--touch-target);
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  
+  .btn--primary {
+    background-color: var(--color-forest);
+    color: #ffffff;
+  }
+  
+  .btn--primary:hover {
+    background-color: var(--color-sage);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(44, 74, 62, 0.25);
+  }
+  
+  /* Eyebrow label */
+  .section__eyebrow {
+    display: block;
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-sand);
+    margin-bottom: 0.5rem;
+  }
+  
+  /* Section subtitle */
+  .section__subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+    max-width: 50ch;
+    margin: 0 auto;
+  }
+  
+  
+  /* ============================================
+     4. HEADER + NAV
+     Mobile-first: stacked, full width
+     ============================================ */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(248, 245, 240, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* ✅ fluid padding — rem not px */
+    padding: 1rem var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .nav__logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-forest);
+    letter-spacing: -0.01em;
+  }
+  
+  .nav__logo span {
+    color: var(--color-sand);
+  }
+  
+  /* Desktop links — HIDDEN on mobile by default */
+  .nav__links {
+    display: none;
+    gap: 2rem;
+    align-items: center;
+  }
+  
+  .nav__links a {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: var(--transition);
+    /* ✅ touch target */
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+  }
+  
+  .nav__links a:hover {
+    color: var(--color-forest);
+  }
+  
+  /* ============================================
+     5. HAMBURGER BUTTON
+     Visible on mobile, hidden on desktop
+     ============================================ */
+  .nav__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    /* ✅ touch target */
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+  }
+  
+  .nav__hamburger:hover {
+    background-color: var(--color-tag-bg);
+  }
+  
+  .nav__hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-forest);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  
+  
+  /* ============================================
+     6. POPOVER MOBILE MENU
+     ✅ Native Popover API — zero JavaScript
+     ============================================ */
+  .mobile-menu {
+    /* Override browser default popover styles */
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(320px, 85vw);
+    height: 100%;
+    margin: 0;
+    padding: var(--space-md);
+    background-color: var(--color-bg-card);
+    border: none;
+    border-left: 1px solid var(--color-border);
+    box-shadow: -8px 0 32px rgba(44, 74, 62, 0.15);
+  
+    /* Animation */
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  
+  /* ✅ When popover is open */
+  .mobile-menu:popover-open {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  
+  /* Backdrop blur behind the menu */
+  .mobile-menu::backdrop {
+    background-color: rgba(28, 43, 38, 0.4);
+    backdrop-filter: blur(4px);
+  }
+  
+  .mobile-menu__close {
+    display: block;
+    margin-left: auto;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    cursor: pointer;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    color: var(--color-text);
+    transition: var(--transition);
+    margin-bottom: var(--space-md);
+  }
+  
+  .mobile-menu__close:hover {
+    background-color: var(--color-tag-bg);
+  }
+  
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .mobile-menu__links a {
+    display: block;
+    padding: 0.875rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    /* ✅ touch target */
+    min-height: var(--touch-target);
+    transition: var(--transition);
+  }
+  
+  .mobile-menu__links a:hover {
+    background-color: var(--color-tag-bg);
+    color: var(--color-forest);
+  }
+  
+  
+  /* ============================================
+     7. HERO — MOBILE FIRST
+     Single column on mobile → 2 col on desktop
+     ============================================ */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .hero__eyebrow {
+    display: block;
+    font-size: var(--text-eyebrow);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-sand);
+    margin-bottom: 0.75rem;
+  }
+  
+  .hero__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-forest);
+    margin-bottom: var(--space-sm);
+    max-width: 18ch;
+  }
+  
+  .hero__subtitle {
+    color: var(--color-text-muted);
+    font-size: var(--text-body);
+    max-width: 45ch;
+    margin-bottom: var(--space-md);
+    line-height: 1.8;
+  }
+  
+  .hero__image img {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    object-fit: cover;
+    max-height: 420px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  
+  /* ============================================
+     8. DESTINATIONS — MOBILE FIRST
+     1 column → 2 col tablet → 3 col desktop
+     ============================================ */
+  .destinations {
+    background-color: var(--color-bg-section);
+    padding: var(--space-xl) var(--space-md);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+  
+  .destinations__header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+  }
+  
+  .destinations__header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    color: var(--color-forest);
+    margin-bottom: 0.75rem;
+  }
+  
+  /* ✅ Mobile-first grid — 1 column base */
+  .destinations__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .destination-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+    transition: var(--transition);
+  }
+  
+  .destination-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .destination-card__image {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .destination-card__image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .destination-card:hover .destination-card__image img {
+    transform: scale(1.05);
+  }
+  
+  .destination-card__tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background-color: var(--color-bg-card);
+    color: var(--color-forest);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    box-shadow: var(--shadow-card);
+  }
+  
+  .destination-card__body {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  
+  .destination-card__title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--text-h3);
+    font-weight: 700;
+    color: var(--color-forest);
+    margin-bottom: 0.5rem;
+  }
+  
+  .destination-card__text {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  
+  .destination-card__link {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-sand);
+    transition: var(--transition);
+    /* ✅ touch target */
+    display: inline-block;
+    min-height: var(--touch-target);
+    line-height: var(--touch-target);
+  }
+  
+  .destination-card__link:hover {
+    color: var(--color-forest);
+    letter-spacing: 0.03em;
+  }
+  
+  
+  /* ============================================
+     9. EXPERIENCE — MOBILE FIRST
+     Stacked on mobile → side by side on desktop
+     ============================================ */
+  .experience {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding: var(--space-xl) var(--space-md);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .experience__image img {
+    border-radius: var(--radius-lg);
+    width: 100%;
+    object-fit: cover;
+    max-height: 400px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-border);
+  }
+  
+  .experience__content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    color: var(--color-forest);
+    margin-bottom: var(--space-sm);
+    line-height: 1.2;
+  }
+  
+  .experience__content p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+    line-height: 1.8;
+  }
+  
+  
+  /* ============================================
+     10. NEWSLETTER
+     ============================================ */
+  .newsletter {
+    background-color: var(--color-forest);
+    padding: var(--space-xl) var(--space-md);
+    text-align: center;
+  }
+  
+  .newsletter__content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .newsletter .section__eyebrow {
+    color: var(--color-sand);
+  }
+  
+  .newsletter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--text-h2);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: var(--space-sm);
+    line-height: 1.2;
+  }
+  
+  .newsletter p {
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: var(--space-md);
+    line-height: 1.8;
+  }
+  
+  .newsletter__contact {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  
+  .newsletter__contact a {
+    color: var(--color-sand);
+    font-weight: 600;
+    transition: var(--transition);
+  }
+  
+  .newsletter__contact a:hover {
+    color: #ffffff;
+  }
+  
+  
+  /* ============================================
+     11. FOOTER
+     ============================================ */
+  .footer {
+    background-color: var(--color-text);
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+  
+  .footer__brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  
+  .footer__brand span {
+    color: var(--color-sand);
+  }
+  
+  .footer__copy {
+    color: rgba(255,255,255,0.45);
+    font-size: var(--text-sm);
+  }
+  
+  .footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  
+  .footer nav a {
+    color: rgba(255,255,255,0.55);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: var(--transition);
+    /* ✅ touch target */
+    min-height: var(--touch-target);
+    display: flex;
+    align-items: center;
+  }
+  
+  .footer nav a:hover {
+    color: var(--color-sand);
+  }
+  
+  
+  /* ============================================
+     12. MEDIA QUERIES — MOBILE FIRST
+     We scale UP, not down.
+     ✅ min-width not max-width
+     ============================================ */
+  
+  /* ── TABLET: 600px and above ── */
+  @media (min-width: 600px) {
+  
+    /* 2-column card grid on tablet */
+    .destinations__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    /* Hero image taller on tablet */
+    .hero__image img {
+      max-height: 500px;
+    }
+  
+    /* Footer row layout */
+    .footer {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+  
+  /* ── DESKTOP: 1024px and above ── */
+  @media (min-width: 1024px) {
+  
+    /* Show desktop nav links */
+    .nav__links {
+      display: flex;
+    }
+  
+    /* Hide hamburger on desktop */
+    .nav__hamburger {
+      display: none;
+    }
+  
+    /* Hero: side by side */
+    .hero {
+      flex-direction: row;
+      align-items: center;
+      min-height: 88vh;
+    }
+  
+    .hero__content {
+      flex: 1;
+    }
+  
+    .hero__image {
+      flex: 1;
+    }
+  
+    .hero__image img {
+      max-height: none;
+      height: 520px;
+    }
+  
+    /* 3-column card grid on desktop */
+    .destinations__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  
+    /* Experience: side by side */
+    .experience {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+  
+    .experience__image {
+      flex: 1;
+    }
+  
+    .experience__image img {
+      max-height: none;
+      height: 480px;
+    }
+  
+    .experience__content {
+      flex: 1;
+    }
+  }
+  
+  /* ── LARGE DESKTOP: 1280px and above ── */
+  @media (min-width: 1280px) {
+    .nav,
+    .hero,
+    .experience {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
